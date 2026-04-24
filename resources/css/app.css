@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.{js,jsx}';
+
+@theme {
+    /* Korean-first stack: Pretendard + Noto Sans KR; headings in Noto Serif KR */
+    --font-sans: 'Pretendard Variable', Pretendard, 'Noto Sans KR', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Noto Serif KR', 'Noto Sans KR', ui-serif, Georgia, serif;
+    /*
+     * Koepi Street — warm paper + ink + seal red (no purple / no “AI SaaS” chrome).
+     * Type scale (use across pages): overline 11–12px / body sm 14px lh 1.55 / lead 15–16px /
+     * h2 1.5rem / h1 2–2.5rem / display to 3.25rem max on large screens.
+     */
+    --color-han-cream: oklch(0.985 0.012 88);
+    --color-han-cream-dark: oklch(0.945 0.018 82);
+    --color-han-ink: oklch(0.21 0.018 55);
+    --color-han-muted: oklch(0.48 0.02 75);
+    --color-han-line: oklch(0.88 0.012 78);
+    --color-han-accent: oklch(0.46 0.09 32);
+    --color-han-accent-deep: oklch(0.34 0.1 28);
+    --color-han-blush: oklch(0.95 0.02 25);
+    --color-han-sage: oklch(0.93 0.03 145);
+    --color-han-sage-deep: oklch(0.72 0.05 140);
+    --color-han-card: oklch(0.995 0.008 90);
+    --color-han-shadow: oklch(0.22 0.03 35 / 0.14);
+    --color-han-ribbon: oklch(0.38 0.11 26);
+    /* Legacy brand tokens map to warm neutrals / seal */
+    --color-brand-50: oklch(0.985 0.012 88);
+    --color-brand-100: oklch(0.94 0.02 82);
+    --color-brand-500: oklch(0.46 0.09 32);
+    --color-brand-700: oklch(0.34 0.1 28);
+    --color-brand-900: oklch(0.22 0.04 28);
+}
+
+@layer base {
+    body.theme-koepi {
+        @apply text-han-ink font-sans;
+        letter-spacing: -0.02em;
+        font-feature-settings: 'ss01' on;
+        line-height: 1.55;
+        min-height: 100dvh;
+        background-color: var(--color-han-cream);
+        background-image:
+            radial-gradient(
+                ellipse 120% 70% at 50% -15%,
+                oklch(0.97 0.025 78 / 0.55),
+                transparent 52%
+            ),
+            linear-gradient(
+                180deg,
+                oklch(1 0.008 90 / 0.35) 0%,
+                transparent 28%
+            );
+        background-attachment: fixed;
+    }
+
+    body.theme-koepi::before {
+        content: '';
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 3px;
+        z-index: 0;
+        pointer-events: none;
+        background: linear-gradient(
+            180deg,
+            var(--color-han-ribbon) 0%,
+            oklch(0.42 0.08 32) 45%,
+            var(--color-han-ribbon) 100%
+        );
+    }
+}
